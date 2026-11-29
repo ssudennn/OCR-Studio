@@ -54,7 +54,7 @@ def info(html):
 with st.sidebar:
     with st.container(border=True, key="card_belge"):
         st.markdown('### Veri setinden belge seç')
-        ad=st.selectbox('Veri setindeki belgeler',[f'belge_{i:02d}' for i in range(1,46)],index=27)
+        ad=st.selectbox('Veri setindeki belgeler',[f'belge_{i:02d}' for i in range(1,46)],index=0)
     with st.container(border=True, key="card_m1"):
         st.markdown('### 01 · Leke ve Gölge Giderme')
         leke=select('leke','Yöntem',['Yok','Gaussian','Median','Morfolojik','Bölgesel Eşikleme'],{'Yok':'İşlem yok','Gaussian':'Gaussian + Normalizasyon (Önerilen)','Median':'Median + Normalizasyon','Morfolojik':'Morfolojik kapama + Normalizasyon'})
@@ -122,6 +122,15 @@ try:
         elif min(dc,dw)<-1e-6: st.success(msg+' — OCR başarısı arttı.')
         else: st.info(msg+' — OCR başarısı değişmedi.')
         st.caption('Varsayılan OCR sonucu bu sunucuda aynı algoritmalarla yeniden hesaplanır.')
+        st.html('''<div class="info-box">
+        <strong>OCR çalışma ortamı</strong><br>
+        Akademik deneyler Google Colab ortamında Tesseract 5.3.4 ile
+        gerçekleştirilmiştir. Web uygulamasında Tesseract 5.5.0
+        kullanılmaktadır. OCR motoru ve sistem kütüphanelerindeki
+        farklılıklar nedeniyle CER ve WER değerleri akademik deney
+        sonuçlarından farklılık gösterebilir. Tablodaki değerler
+        canlı OCR sonuçlarıdır.
+        </div>''')
     with st.container(border=True, key="card_ocr"):
         st.subheader('OCR metni')
         st.markdown('**Tesseract OCR sonucu**')
@@ -131,51 +140,3 @@ try:
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
 except Exception as exc:
     st.error(f'İşlem tamamlanamadı: {exc}')
-
-    # Geçici - OCR ortamı doğrulama
-
-import sys
-import cv2
-import numpy as np
-import pytesseract
-from importlib.metadata import version
-
-with st.expander("OCR ortamı doğrulama"):
-    st.write("Python:", sys.version)
-    st.write("OpenCV:", cv2.__version__)
-    st.write("NumPy:", np.__version__)
-    st.write("Tesseract:", str(pytesseract.get_tesseract_version()))
-    st.write("Pytesseract:", version("pytesseract"))
-    st.write("JiWER:", version("jiwer"))
-    st.write("OCR dilleri:", pytesseract.get_languages(config=""))
-
-import subprocess
-
-with st.expander("Tesseract paket kontrolü"):
-    sonuc = subprocess.run(
-        ["apt-cache", "policy",
-         "tesseract-ocr",
-         "tesseract-ocr-tur",
-         "tesseract-ocr-eng"],
-        capture_output=True,
-        text=True
-    )
-    st.code(sonuc.stdout or sonuc.stderr)
-with st.expander("Tesseract dil dosyaları kontrolü"):
-    sonuc = subprocess.run(
-        [
-            "sha256sum",
-            "/usr/share/tesseract-ocr/5/tessdata/tur.traineddata",
-            "/usr/share/tesseract-ocr/5/tessdata/eng.traineddata"
-        ],
-        capture_output=True,
-        text=True
-    )
-    st.code(sonuc.stdout + sonuc.stderr)
-with st.expander("Tesseract sistem bağımlılıkları"):
-    sonuc = subprocess.run(
-        ["ldd", "/usr/bin/tesseract"],
-        capture_output=True,
-        text=True
-    )
-    st.code(sonuc.stdout + sonuc.stderr)
