@@ -1,0 +1,22 @@
+ÖRNEK İŞLETME
+
+MARKET SATIŞ FİŞİ
+
+Belge No: ORN-2026-0009
+
+Tarih: 24.11.2026   Saat: 14:32
+
+AÇIKLAMA ADET BİRİM TUTAR
+
+Defter / Notebook 2 85,00 170,00
+
+Kalem / Pen 3 18,00 54,00
+
+Dosya / Folder 1 42,00 42,00
+
+Kitap / Book 1 125,00 125,00
+
+GENEL TOPLAM / TOTAL
+391,00 TL
+
+Bu belge örnek amaçlıdır; gerçek mali belge değildir.

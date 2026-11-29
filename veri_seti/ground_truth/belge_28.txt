@@ -1,0 +1,13 @@
+SAMPLE OFFICE
+
+INVENTORY LIST
+
+Ad Soyad / Full Name Örnek Kullanıcı
+
+Konu / Subject Belge inceleme
+
+Tarih / Date 24.11.2026
+
+Açıklama / Description Araştırma Birimi
+
+Birim / Department Örnek Ofis

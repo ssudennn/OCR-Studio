@@ -1,0 +1,11 @@
+CHAPTER II
+
+LITERATURE NOTES
+Organized notes make later review easier. Adding dates and page numbers also helps readers locate information.
+To solve a problem, first identify the available information. Select a suitable method, apply each step in order, and compare the result with the original conditions.
+The cell is the basic unit of living organisms. The cell membrane controls exchange, while the cytoplasm provides an environment for many essential processes.
+Sources should be compared by date and content. Information from several records can be reviewed together to prepare a more consistent account.
+During an experiment, record the measurement range, equipment, and environmental conditions. Repeated measurements should produce reasonably similar results.
+A program runs a sequence of instructions. Variables store data, conditions support decisions, and loops repeat operations when needed.
+The main idea, supporting points, and examples should be distinguished. Clear writing depends on a consistent structure and careful paragraph organization.
+This sample document is provided for testing. Product name, quantity, unit price, and total fields can be used in document recognition experiments.

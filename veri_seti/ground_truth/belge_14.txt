@@ -1,0 +1,19 @@
+DERS PROGRAMI
+
+Dönem: 2026 / Örnek veriler
+
+Kategori Ocak Şubat Mart
+
+Kitap 24 31 28
+
+Kırtasiye 18 22 25
+
+Ulaşım 12 15 14
+
+Diğer 9 11 10
+
+Uygulama sırasında elde edilen veriler tabloya aktarılır. Beklenen sonuç ile ölçülen sonuç arasındaki farkın olası nedenleri ayrıca not edilir.
+
+Bu metin eğitim ve örnekleme amacıyla hazırlanmıştır. Kişisel veri, gerçek müşteri bilgisi veya gerçek bir kurum kaydı içermez.
+
+Bu bölümde temel kavramlar, örnekler üzerinden açıklanır. Önce verilen bilgiler belirlenir, ardından uygun yöntem seçilerek işlem adımları sırayla uygulanır. Sonuç kontrol edilmeden çalışma tamamlanmış sayılmaz.

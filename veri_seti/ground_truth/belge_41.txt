@@ -1,0 +1,11 @@
+BÖLÜM II
+
+PROGRAMLAMA TEMELLERİ
+Program bir dizi komutun belirli bir sırayla çalışmasıyla oluşur. Değişkenler verileri saklar, koşullar karar verilmesini, döngüler ise tekrar eden işlemleri sağlar.
+Metnin ana düşüncesi, yardımcı düşünceler ve örnekler birbirinden ayrılmalıdır. Açık ve tutarlı bir anlatım için paragrafın bütünlüğü korunur.
+Bu belge eğitim ve görüntü işleme denemeleri için hazırlanmış örnek bir kayıttır. Ürün adı, miktar, birim fiyat ve toplam tutar alanları metin tanıma testinde kullanılabilir.
+Belge numarası ve düzenlenme tarihi örnek olarak verilmiştir. Bu sayfa gerçek bir kurum kaydı veya geçerli mali belge değildir.
+Liste hazırlanırken ürün adı, adet ve açıklama sütunları kontrol edilir. Eksik ya da yinelenen kayıtlar ayrıca işaretlenir.
+Tablodaki değerler örnek ölçümlerdir. Aylık değişim, önceki dönemle karşılaştırılarak yorumlanabilir.
+Kentteki kültür etkinlikleri bu hafta farklı mekânlarda ziyaretçilerle buluşacak. Programda söyleşi, sergi ve açık hava gösterimleri yer alıyor.
+Bilimsel gelişmelerin günlük yaşama etkisi, yeni araçların kullanım alanları incelenerek anlaşılabilir. Kaynakların güvenilirliği önemlidir.

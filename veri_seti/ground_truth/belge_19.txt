@@ -1,0 +1,17 @@
+ÖRNEK KURUM / SAMPLE OFFICE
+
+DELIVERY RECORD
+
+Ad Soyad / Full Name Örnek Kullanıcı
+
+Başvuru Konusu / Subject Belge inceleme talebi
+
+Tarih / Date 24.11.2026
+
+Açıklama / Description 
+
+Results are entered into a table. Any difference between the expected value and the measured value should be reviewed before a conclusion is made.
+
+İlgili Birim / Department Araştırma Birimi
+
+Signature:
