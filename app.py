@@ -13,29 +13,20 @@ st.markdown('''<style>
 [data-testid="stSidebar"] {background:#23354D;min-width:360px;}
 [data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding:12px;}
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:0.55rem;}
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"],
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] > div {background:#F4F2EB !important;border-radius:10px;}
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] {border:1px solid #8BA3C5 !important;padding:10px !important;}
 [data-testid="stSidebar"] h3,[data-testid="stSidebar"] label,[data-testid="stSidebar"] label p {color:#F4F2EB !important;}
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] h3,
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] label p,
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] h3,
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] label p {color:#23354D !important;}
 [data-testid="stSidebar"] h3 {font-size:1rem !important;padding:0 !important;}
-[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"],
-[data-testid="stMain"] [data-testid="stVerticalBlock"][style*="border"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:12px;padding:14px !important;}
 [data-testid="stSelectbox"] [data-baseweb="select"] > div {background:#D3D8DE !important;color:#02122F !important;}
 [data-testid="stSelectbox"] [data-baseweb="select"] span {white-space:normal !important;}
 [data-testid="stSidebar"] .stButton button,.stDownloadButton button {background:#02122F !important;color:#F4F2EB !important;}
 [data-testid="stImageCaption"], [data-testid="stCaptionContainer"] {color:#495B7D !important;}
 .ocr-text {background:#D8E2EC;color:#02122F;border:1px solid #8BA3C5;border-radius:8px;padding:14px;white-space:pre-wrap;overflow:auto;max-height:280px;min-height:160px;font:inherit;}
-.info-box {background:#D8E2EC;color:#23354D;padding:10px;border-radius:8px;font-size:13px;line-height:1.6;}
+.info-box {box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal;background:#D8E2EC;color:#23354D;padding:10px;border-radius:8px;font-size:13px;line-height:1.6;}
+.info-box .warning:empty {display:none;}
+.info-box div {min-width:0;overflow-wrap:anywhere;}
 .warning {color:#92400E;margin-top:6px;}
 .ocr-header {background:#23354D;color:#F4F2EB;padding:20px;border-radius:12px;margin-bottom:15px;}
 
-[data-testid="stSidebar"] [class*="st-key-card_"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:10px;padding:10px !important;}
+[data-testid="stSidebar"] [class*="st-key-card_"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:10px;padding:12px !important;box-sizing:border-box;min-width:0;overflow:hidden;}
 [data-testid="stSidebar"] [class*="st-key-card_"] h3,
 [data-testid="stSidebar"] [class*="st-key-card_"] label,
 [data-testid="stSidebar"] [class*="st-key-card_"] label p {color:#23354D !important;}
@@ -57,7 +48,9 @@ def reset():
         st.session_state[k]=v
         st.session_state['widget_'+k]=v
 
-def info(html): st.markdown(html,unsafe_allow_html=True)
+def info(html):
+    # HTML açıklamalarını Markdown kod bloğuna dönüşmeden göster.
+    st.html(html)
 with st.sidebar:
     with st.container(border=True, key="card_belge"):
         st.markdown('### Veri setinden belge seç')
@@ -132,7 +125,7 @@ try:
     with st.container(border=True, key="card_ocr"):
         st.subheader('OCR metni')
         st.markdown('**Tesseract OCR sonucu**')
-        st.markdown(f'<div class="ocr-text">{escape(text)}</div>',unsafe_allow_html=True)
+        st.html(f'<div class="ocr-text">{escape(text)}</div>')
         a,b=st.columns(2)
         a.download_button('İşlenmiş görüntüyü indir',cv2.imencode('.png',result)[1].tobytes(),f'{ad}_islenmis.png','image/png')
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
