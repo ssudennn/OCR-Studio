@@ -131,3 +131,20 @@ try:
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
 except Exception as exc:
     st.error(f'İşlem tamamlanamadı: {exc}')
+    
+    # Geçici - OCR ortamı doğrulama
+
+import sys
+import cv2
+import numpy as np
+import pytesseract
+from importlib.metadata import version
+
+with st.expander("OCR ortamı doğrulama"):
+    st.write("Python:", sys.version)
+    st.write("OpenCV:", cv2.__version__)
+    st.write("NumPy:", np.__version__)
+    st.write("Tesseract:", str(pytesseract.get_tesseract_version()))
+    st.write("Pytesseract:", version("pytesseract"))
+    st.write("JiWER:", version("jiwer"))
+    st.write("OCR dilleri:", pytesseract.get_languages(config=""))
