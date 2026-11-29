@@ -1,4 +1,5 @@
 from pathlib import Path
+from html import escape
 import cv2
 import pandas as pd
 import pytesseract
@@ -8,14 +9,37 @@ from explanations import web_modul1, web_modul2, web_modul3, web_modul4
 
 st.set_page_config(page_title='OCR Studio', layout='wide')
 st.markdown('''<style>
-[data-testid="stSidebar"] {background:#23354D;}
-[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] {background:#F4F2EB;border-radius:10px;}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {color:#23354D;}
-[data-testid="stSidebar"] .stButton button,.stDownloadButton button {background:#02122F;color:#F4F2EB;}
-[data-testid="stSelectbox"] [data-baseweb="select"] > div {background:#D3D8DE;}
+.stApp {background:#D3D8DE;color:#23354D;}
+[data-testid="stSidebar"] {background:#23354D;min-width:360px;}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding:12px;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:0.55rem;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"],
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] > div {background:#F4F2EB !important;border-radius:10px;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] {border:1px solid #8BA3C5 !important;padding:10px !important;}
+[data-testid="stSidebar"] h3,[data-testid="stSidebar"] label,[data-testid="stSidebar"] label p {color:#F4F2EB !important;}
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] h3,
+[data-testid="stSidebar"] [data-testid="stVerticalBlockBorderWrapper"] label p,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] h3,
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"][style*="border"] label p {color:#23354D !important;}
+[data-testid="stSidebar"] h3 {font-size:1rem !important;padding:0 !important;}
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stMain"] [data-testid="stVerticalBlock"][style*="border"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:12px;padding:14px !important;}
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {background:#D3D8DE !important;color:#02122F !important;}
+[data-testid="stSelectbox"] [data-baseweb="select"] span {white-space:normal !important;}
+[data-testid="stSidebar"] .stButton button,.stDownloadButton button {background:#02122F !important;color:#F4F2EB !important;}
+[data-testid="stImageCaption"], [data-testid="stCaptionContainer"] {color:#495B7D !important;}
+.ocr-text {background:#D8E2EC;color:#02122F;border:1px solid #8BA3C5;border-radius:8px;padding:14px;white-space:pre-wrap;overflow:auto;max-height:280px;min-height:160px;font:inherit;}
 .info-box {background:#D8E2EC;color:#23354D;padding:10px;border-radius:8px;font-size:13px;line-height:1.6;}
 .warning {color:#92400E;margin-top:6px;}
 .ocr-header {background:#23354D;color:#F4F2EB;padding:20px;border-radius:12px;margin-bottom:15px;}
+
+[data-testid="stSidebar"] [class*="st-key-card_"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:10px;padding:10px !important;}
+[data-testid="stSidebar"] [class*="st-key-card_"] h3,
+[data-testid="stSidebar"] [class*="st-key-card_"] label,
+[data-testid="stSidebar"] [class*="st-key-card_"] label p {color:#23354D !important;}
+[data-testid="stMain"] [class*="st-key-card_"] {background:#F4F2EB !important;border:1px solid #8BA3C5 !important;border-radius:12px;padding:14px !important;}
 </style><div class="ocr-header"><span style="float:right;color:#5EEAD4">● Sistem hazır</span><h1 style="color:#F4F2EB;margin:0">OCR Studio</h1>Belge İyileştirme ve OCR Optimizasyonu</div>''',unsafe_allow_html=True)
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'veri_seti'
@@ -35,28 +59,28 @@ def reset():
 
 def info(html): st.markdown(html,unsafe_allow_html=True)
 with st.sidebar:
-    with st.container(border=True):
-        st.markdown('### Belge seçimi')
+    with st.container(border=True, key="card_belge"):
+        st.markdown('### Veri setinden belge seç')
         ad=st.selectbox('Veri setindeki belgeler',[f'belge_{i:02d}' for i in range(1,46)],index=27)
-    with st.container(border=True):
+    with st.container(border=True, key="card_m1"):
         st.markdown('### 01 · Leke ve Gölge Giderme')
         leke=select('leke','Yöntem',['Yok','Gaussian','Median','Morfolojik','Bölgesel Eşikleme'],{'Yok':'İşlem yok','Gaussian':'Gaussian + Normalizasyon (Önerilen)','Median':'Median + Normalizasyon','Morfolojik':'Morfolojik kapama + Normalizasyon'})
         if leke!='Yok': select('filtre','Filtre boyutu',[31,51,101])
         info(web_modul1(leke,st.session_state.filtre)[1])
-    with st.container(border=True):
+    with st.container(border=True, key="card_m2"):
         st.markdown('### 02 · Eğiklik Giderme')
         egiklik=select('egiklik','Yöntem',['Yok','Projeksiyon','Hough'],{'Yok':'İşlem yok','Projeksiyon':'Projeksiyon profili (Önerilen)','Hough':'Canny + Hough dönüşümü'})
         if egiklik=='Projeksiyon': select('step','Açı adımı',[0.5,1.0],{0.5:'0,5°',1.0:'1°'})
         if egiklik=='Hough': select('hough','Hough eşik değeri',[50,80,120])
         info(web_modul2(egiklik,st.session_state.step,st.session_state.hough)[2])
-    with st.container(border=True):
+    with st.container(border=True, key="card_m3"):
         st.markdown('### 03 · Gürültü ve Nokta Temizleme')
         gurultu=select('gurultu','Yöntem',['Koşullu','Karakter Korumalı','Yok'],{'Koşullu':'Karakter korumalı – Koşullu (Önerilen)','Karakter Korumalı':'Karakter korumalı – Koşulsuz','Yok':'İşlem yok'})
         if gurultu!='Yok':
             select('alan','Minimum alan (px²)',[40,80]); select('mesafe','Mesafe (px)',[5,10])
         info(web_modul3(gurultu,st.session_state.alan,st.session_state.mesafe)[2])
-    with st.container(border=True):
-        st.markdown('### 04 · OCR Optimizasyonu')
+    with st.container(border=True, key="card_m4"):
+        st.markdown('### 04 · Eşikleme')
         esik=select('esik','Yöntem',['Yok','Otsu','Adaptif'],{'Yok':'Eşikleme yok (Önerilen)','Otsu':'Otsu eşikleme','Adaptif':'Yerel adaptif eşikleme'})
         if esik=='Adaptif': select('adaptif','Pencere boyutu ve C',['15,5','31,5','31,10','51,10'],{x:f'{x.split(",")[0]} × {x.split(",")[0]}, C = {x.split(",")[1]}' for x in ['15,5','31,5','31,10','51,10']})
         info(web_modul4(esik,st.session_state.adaptif)[1])
@@ -89,12 +113,14 @@ try:
         image,_=read_doc(ad)
         raw,default,_=baseline(ad)
         result,text,metrics=selected(ad,{k:st.session_state[k] for k in DEFAULT})
-    with st.container(border=True):
+    with st.container(border=True, key="card_images"):
         st.subheader('Görüntü karşılaştırması')
         a,b=st.columns(2)
-        a.image(cv2.cvtColor(image,cv2.COLOR_BGR2RGB),caption='Orijinal görüntü',use_container_width=True)
-        b.image(result,caption='İşlenmiş görüntü',use_container_width=True)
-    with st.container(border=True):
+        a.markdown('**Orijinal görüntü**')
+        a.image(cv2.cvtColor(image,cv2.COLOR_BGR2RGB),use_container_width=True)
+        b.markdown('**İşlenmiş görüntü**')
+        b.image(result,use_container_width=True)
+    with st.container(border=True, key="card_metrics"):
         st.subheader('OCR başarı karşılaştırması')
         st.dataframe(pd.DataFrame([raw,default,metrics],columns=['CER (%)','WER (%)'],index=['İşlenmemiş görüntü','Varsayılan ayarlar','Seçilen ayarlar']).round(2),use_container_width=True)
         dc,dw=[x-y for x,y in zip(metrics,default)]
@@ -103,9 +129,10 @@ try:
         elif min(dc,dw)<-1e-6: st.success(msg+' — OCR başarısı arttı.')
         else: st.info(msg+' — OCR başarısı değişmedi.')
         st.caption('Varsayılan OCR sonucu bu sunucuda aynı algoritmalarla yeniden hesaplanır.')
-    with st.container(border=True):
+    with st.container(border=True, key="card_ocr"):
         st.subheader('OCR metni')
-        st.text_area('Tesseract OCR sonucu',text,height=280,disabled=True)
+        st.markdown('**Tesseract OCR sonucu**')
+        st.markdown(f'<div class="ocr-text">{escape(text)}</div>',unsafe_allow_html=True)
         a,b=st.columns(2)
         a.download_button('İşlenmiş görüntüyü indir',cv2.imencode('.png',result)[1].tobytes(),f'{ad}_islenmis.png','image/png')
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
