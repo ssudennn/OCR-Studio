@@ -131,7 +131,7 @@ try:
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
 except Exception as exc:
     st.error(f'İşlem tamamlanamadı: {exc}')
-    
+
     # Geçici - OCR ortamı doğrulama
 
 import sys
@@ -148,3 +148,16 @@ with st.expander("OCR ortamı doğrulama"):
     st.write("Pytesseract:", version("pytesseract"))
     st.write("JiWER:", version("jiwer"))
     st.write("OCR dilleri:", pytesseract.get_languages(config=""))
+
+import subprocess
+
+with st.expander("Tesseract paket kontrolü"):
+    sonuc = subprocess.run(
+        ["apt-cache", "policy",
+         "tesseract-ocr",
+         "tesseract-ocr-tur",
+         "tesseract-ocr-eng"],
+        capture_output=True,
+        text=True
+    )
+    st.code(sonuc.stdout or sonuc.stderr)
