@@ -161,7 +161,7 @@ with st.expander("Tesseract paket kontrolü"):
         text=True
     )
     st.code(sonuc.stdout or sonuc.stderr)
-    with st.expander("Tesseract dil dosyaları kontrolü"):
+with st.expander("Tesseract dil dosyaları kontrolü"):
     sonuc = subprocess.run(
         [
             "sha256sum",
