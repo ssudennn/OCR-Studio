@@ -122,15 +122,6 @@ try:
         elif min(dc,dw)<-1e-6: st.success(msg+' — OCR başarısı arttı.')
         else: st.info(msg+' — OCR başarısı değişmedi.')
         st.caption('Varsayılan OCR sonucu bu sunucuda aynı algoritmalarla yeniden hesaplanır.')
-        st.html('''<div class="info-box">
-        <strong>OCR çalışma ortamı</strong><br>
-        Akademik deneyler Google Colab ortamında Tesseract 5.3.4 ile
-        gerçekleştirilmiştir. Web uygulamasında Tesseract 5.5.0
-        kullanılmaktadır. OCR motoru ve sistem kütüphanelerindeki
-        farklılıklar nedeniyle CER ve WER değerleri akademik deney
-        sonuçlarından farklılık gösterebilir. Tablodaki değerler
-        canlı OCR sonuçlarıdır.
-        </div>''')
     with st.container(border=True, key="card_ocr"):
         st.subheader('OCR metni')
         st.markdown('**Tesseract OCR sonucu**')
@@ -140,3 +131,4 @@ try:
         b.download_button('OCR metnini indir',text,f'{ad}_ocr.txt','text/plain')
 except Exception as exc:
     st.error(f'İşlem tamamlanamadı: {exc}')
+
