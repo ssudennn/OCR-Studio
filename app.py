@@ -172,3 +172,10 @@ with st.expander("Tesseract dil dosyaları kontrolü"):
         text=True
     )
     st.code(sonuc.stdout + sonuc.stderr)
+with st.expander("Tesseract sistem bağımlılıkları"):
+    sonuc = subprocess.run(
+        ["ldd", "/usr/bin/tesseract"],
+        capture_output=True,
+        text=True
+    )
+    st.code(sonuc.stdout + sonuc.stderr)
