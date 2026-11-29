@@ -161,3 +161,14 @@ with st.expander("Tesseract paket kontrolü"):
         text=True
     )
     st.code(sonuc.stdout or sonuc.stderr)
+    with st.expander("Tesseract dil dosyaları kontrolü"):
+    sonuc = subprocess.run(
+        [
+            "sha256sum",
+            "/usr/share/tesseract-ocr/5/tessdata/tur.traineddata",
+            "/usr/share/tesseract-ocr/5/tessdata/eng.traineddata"
+        ],
+        capture_output=True,
+        text=True
+    )
+    st.code(sonuc.stdout + sonuc.stderr)
